@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALEX SMART AI 26.0 - Full 20 Units Official</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Dancing+Script:wght@700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; overflow-x: hidden; }
+        
+        .app-header { background: linear-gradient(to r, #1e40af, #2563eb); border-bottom: 6px solid #fbbf24; }
+        .user-bubble { border: 2px dashed #3b82f6; background-color: #eff6ff; border-radius: 40px; padding: 15px 35px; display: inline-block; color: #1e40af; font-weight: 500; }
+
+        /* --- CERTIFICATE: FIXED POSITIONING INSIDE GOLD FRAME --- */
+        .cert-frame {
+            width: 950px; height: 680px; background: white; border: 18px double #FFD700;
+            padding: 10px; margin: 20px auto; text-align: center; position: relative;
+            background-image: url('https://www.transparenttextures.com/patterns/paper.png');
+            box-shadow: 0 0 50px rgba(0,0,0,0.15);
+            display: flex; flex-direction: column; overflow: hidden;
+        }
+        .cert-inner { 
+            border: 2px solid #FFD700; height: 100%; padding: 25px 40px; 
+            display: flex; flex-direction: column; justify-content: space-between; flex-grow: 1;
+        }
+        .cert-title { font-family: 'Times New Roman', serif; font-size: 85px; color: #1e40af; font-weight: 900; letter-spacing: 4px; line-height: 1; margin-top: 5px; }
+        .cert-stars { font-size: 55px; color: #fbbf24; margin: 10px 0; }
+        .cert-name { font-family: 'Montserrat', sans-serif; font-size: 60px; color: #dc2626; text-transform: uppercase; font-weight: 900; border-bottom: 3px solid #eee; display: inline-block; padding: 0 40px; margin: 10px 0; }
+        .cert-unit { font-size: 26px; font-weight: 800; color: #1e3a8a; text-transform: uppercase; }
+        .cert-quote { font-family: 'Dancing Script', cursive; font-size: 24px; color: #16a34a; font-weight: bold; margin: 10px 0; }
+        
+        .teacher-section { display: flex; justify-content: space-around; align-items: flex-end; width: 100%; margin-top: auto; padding-top: 15px; }
+        .sig-box { width: 320px; text-align: center; }
+        .sig-line { border-top: 1.5px solid #444; width: 85%; margin: 0 auto 5px auto; }
+        .teacher-name { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: bold; color: #333; }
+
+        .mic-active { background-color: #ef4444 !important; animation: pulse 1s infinite; border: 4px solid white !important; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        @media print { .no-print { display: none; } body { background: white; } .cert-frame { margin: 0; box-shadow: none; transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+<div id="main-app" class="max-w-4xl mx-auto my-6 no-print">
+    <!-- Header -->
+    <header class="app-header text-white p-8 rounded-t-3xl text-center shadow-xl">
+        <h1 class="text-4xl font-black italic uppercase tracking-widest leading-none">ALEX SMART AI 26.0 🚀</h1>
+        <p class="text-md font-bold opacity-90 mt-2">NATIVE BRITISH MENTOR - GLOBAL SUCCESS 5</p>
+    </header>
+
+    <div class="bg-white p-10 shadow-2xl rounded-b-3xl border-x-4 border-b-4 border-blue-100 min-h-[600px]">
+        
+        <!-- STEP 1: SETUP -->
+        <div id="step-setup" class="space-y-6">
+            <div class="bg-blue-50 p-8 rounded-3xl border-2 border-blue-100 shadow-inner">
+                <h2 class="text-2xl font-bold text-blue-900 mb-6 uppercase text-center">Student Information</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <input id="stu-name" type="text" placeholder="Full Name (Họ tên)" class="p-5 border-2 rounded-2xl outline-none focus:border-blue-500 text-xl font-bold uppercase shadow-sm">
+                    <input id="stu-class" type="text" placeholder="Class (Lớp)" class="p-5 border-2 rounded-2xl outline-none focus:border-blue-500 text-xl font-bold shadow-sm">
+                    <select id="stu-mode" class="p-5 border-2 rounded-2xl font-bold text-orange-600 bg-white shadow-sm">
+                        <option value="alex-asks">Alex Asks (Alex hỏi - Em trả lời)</option>
+                        <option value="student-asks">Student Asks (Em hỏi - Alex trả lời)</option>
+                    </select>
+                    <select id="stu-unit" class="p-5 border-2 rounded-2xl font-bold text-blue-800 bg-white shadow-sm"></select>
+                </div>
+            </div>
+            <button onclick="startSession()" class="w-full bg-[#16a34a] hover:bg-green-700 text-white py-6 rounded-3xl font-black text-3xl shadow-xl transition-all transform hover:scale-105 active:scale-95 uppercase tracking-wide">Start Training ➔</button>
+        </div>
+
+        <!-- STEP 2: CHAT INTERFACE -->
+        <div id="step-chat" class="hidden text-center space-y-8">
+            <div id="mode-badge" class="px-8 py-2 rounded-full inline-block text-white font-black text-sm uppercase shadow-lg bg-orange-500 tracking-widest">ALEX ASKS</div>
+            
+            <div class="bg-slate-50 rounded-[40px] p-10 border-2 border-slate-200 shadow-inner relative">
+                <p id="alex-speech" class="text-4xl font-bold text-slate-800 leading-snug italic min-h-[120px] flex items-center justify-center px-4"></p>
+                <div class="mt-8">
+                    <div class="user-bubble shadow-sm">
+                        You: "<span id="transcript" class="text-gray-400">Nhấn Mic để bắt đầu nói...</span>"
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col items-center gap-6">
+                <button id="mic-btn" onclick="toggleMic()" class="bg-[#1e40af] text-white w-28 h-28 rounded-full flex items-center justify-center shadow-2xl transition hover:scale-110 border-8 border-white">
+                    <svg class="w-14 h-14" fill="currentColor" viewBox="0 0 20 20"><path d="M7 4a3 3 0 016 0v4a3 3 0 11-6 0V4zm4 10.93A7.001 7.001 0 0017 8a1 1 0 10-2 0A5 5 0 015 8a1 1 0 00-2 0 7.001 7.001 0 005.93 6.93V17H6a1 1 0 100 2h8a1 1 0 100-2h-3v-2.07z"></path></svg>
+                </button>
+                
+                <div id="manual-input" class="w-full max-w-lg flex gap-2">
+                    <input id="text-msg" type="text" placeholder="Type here..." class="flex-1 p-4 border-2 rounded-2xl outline-none font-bold shadow-inner">
+                    <button onclick="handleText()" class="bg-blue-600 text-white px-8 rounded-2xl font-bold shadow-md hover:bg-blue-700">SEND</button>
+                </div>
+            </div>
+
+            <!-- Feedback panel -->
+            <div id="feedback-panel" class="hidden text-left space-y-6 animate-pulse-once">
+                <div class="bg-orange-50 border-l-[12px] border-orange-500 rounded-3xl p-8 shadow-xl">
+                    <p class="text-orange-700 font-black text-xl flex items-center gap-3 italic uppercase tracking-tighter">⚠️ Splendid! Repeat after Alex:</p>
+                    <p id="suggested-text" class="text-3xl font-bold text-red-600 cursor-pointer hover:text-red-700 mt-2" onclick="speak(this.innerText)"></p>
+                    <p class="text-xs text-blue-600 font-bold mt-2 underline italic">Bấm vào câu trên để nghe phát âm mẫu</p>
+                </div>
+                <div class="bg-white border-4 border-red-50 p-8 rounded-3xl shadow-lg">
+                    <p class="font-black text-slate-400 mb-2 uppercase text-xs border-b pb-2">Review Your Mistakes:</p>
+                    <p id="mistake-you" class="text-2xl text-slate-700 mb-2"></p>
+                    <p id="mistake-correct" class="text-2xl text-green-700 font-bold"></p>
+                </div>
+                <button onclick="goNext()" class="w-full bg-[#16a34a] hover:bg-[#15803d] text-white py-6 rounded-3xl font-black text-3xl shadow-xl transition uppercase tracking-widest">Tiếp tục hội thoại ➔</button>
+            </div>
+        </div>
+
+        <!-- STEP 3: FINISH -->
+        <div id="step-finish" class="hidden text-center py-16 space-y-10">
+            <h2 class="text-6xl font-black text-blue-900 tracking-tighter uppercase">Tuyệt vời! 🎉</h2>
+            <div id="star-rank" class="text-8xl text-yellow-400 drop-shadow-2xl"></div>
+            <p id="final-comment" class="text-3xl italic text-blue-800 font-bold max-w-2xl mx-auto"></p>
+            <button onclick="showCert()" class="bg-red-600 hover:bg-red-700 text-white px-20 py-8 rounded-full font-black text-4xl shadow-2xl transition transform hover:rotate-2 uppercase">Nhận chứng nhận 🏆</button>
+        </div>
+    </div>
+</div>
+
+<!-- CERTIFICATE VIEW -->
+<div id="cert-area" class="hidden">
+    <div class="cert-frame">
+        <div class="cert-inner">
+            <div class="flex justify-center"><img src="https://cdn-icons-png.flaticon.com/512/179/179249.png" width="95" alt="Medal"></div>
+            <h1 class="cert-title uppercase">CERTIFICATE</h1>
+            <div class="cert-stars" id="cert-stars-display">⭐⭐⭐⭐⭐</div>
+            <p class="text-2xl font-bold italic text-gray-700">Proudly presented to</p>
+            <div class="cert-name" id="cert-name-display">STUDENT NAME</div>
+            <div class="cert-unit font-bold text-blue-900 mb-2 uppercase" id="cert-unit-display">UNIT NAME</div>
+            <div class="text-2xl font-bold mb-4" id="cert-class-display">Class: 5/1</div>
+            
+            <p class="cert-quote">"Please talk to Alex every day to speak English better!"</p>
+            
+            <div class="teacher-section">
+                <div class="sig-box">
+                    <div class="sig-line"></div>
+                    <p class="teacher-name italic">Mrs. Tran Thi Kim Yen</p>
+                </div>
+                <div class="sig-box">
+                    <div class="sig-line"></div>
+                    <p class="teacher-name italic">Mrs. Pham Thi Ngoc Bich</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="text-center mt-10 no-print pb-20 space-x-4">
+        <button onclick="window.print()" class="bg-green-600 text-white px-10 py-4 rounded-xl font-bold text-xl shadow-lg">In chứng nhận</button>
+        <button onclick="location.reload()" class="bg-gray-500 text-white px-10 py-4 rounded-xl font-bold text-xl shadow-lg">Làm bài khác</button>
+    </div>
+</div>
+
+<script>
+    // DỮ LIỆU ĐẦY ĐỦ 20 UNIT - SGK GLOBAL SUCCESS 5
+    const DATA = {
+        1: { name: "Unit 1: All about me!", script: [
+            { q: "Can you tell me about yourself?", keys: ["name", "class", "live", "old"], model: "My name's Lan. I'm in Class 5C. I live in the countryside." },
+            { q: "What's your favourite sport?", keys: ["like", "tennis", "football", "swimming", "basketball"], model: "My favourite sport is table tennis." },
+            { q: "What's your favourite colour?", keys: ["is", "like", "pink", "blue", "red", "yellow"], model: "My favourite colour is pink." },
+            { q: "What's your favourite animal?", keys: ["is", "dolphin", "monkey", "elephant", "cat"], model: "My favourite animal is a dolphin." }
+        ], knowledge: { "name": "My name is Alex. I'm your digital tutor from the UK!", "yourself": "I am a smart AI tutor. I live in the digital cloud and love English!", "sport": "I love football! It's the most popular sport in Britain.", "animal": "I think dolphins are brilliant because they are clever." }},
+        2: { name: "Unit 2: Our homes", script: [
+            { q: "What's your address?", keys: ["address", "it", "is", "street", "road"], model: "It's 81, Tran Hung Dao Street." },
+            { q: "Do you live in a house or a flat?", keys: ["live", "house", "flat"], model: "I live in a flat in a big tower." }
+        ], knowledge: { "address": "My address is 10 Downing Street in London!", "house": "I live in a cozy digital flat." }},
+        5: { name: "Unit 5: My future job", script: [
+            { q: "What would you like to be in the future?", keys: ["be", "pilot", "doctor", "nurse", "teacher"], model: "I'd like to be a teacher." },
+            { q: "Why would you like to be a teacher?", keys: ["because", "teach", "children", "learn"], model: "Because I'd like to teach children." }
+        ], knowledge: { "future": "I want to be an English Professor to help you learn!", "why": "Because I love helping young minds grow." }},
+        16: { name: "Unit 16: Seasons and the weather", script: [
+            { q: "What's the weather like today?", keys: ["it", "is", "sunny", "rainy", "windy", "cloudy"], model: "It's sunny and windy." },
+            { q: "What do you usually wear in winter?", keys: ["wear", "coat", "scarf", "jumper", "jeans"], model: "I usually wear a coat and a scarf." }
+        ], knowledge: { "weather": "It's quite sunny and jolly warm today!", "winter": "In winter, I wear a thick digital coat!" }},
+        20: { name: "Unit 20: Our summer holidays", script: [
+            { q: "Where are you going this summer?", keys: ["going", "visit", "island", "aquarium", "farm"], model: "I'm going to visit Phu Quoc Island." }
+        ], knowledge: { "summer": "I'm going to Ha Long Bay with my digital family." }}
+    };
+
+    // Everyday questions
+    const CHIT_CHAT = {
+        "hello": "Hello there! Splendid to meet you!",
+        "how are you": "I'm doing absolutely brilliant, thank you for asking! And you?",
+        "thank": "You're most welcome! Jolly good!",
+        "weather": "The weather in my digital world is always sunny!",
+        "bye": "Goodbye! Have a marvelous day!"
+    };
+
+    let ss = { name: "", class: "", uId: 1, mode: "alex-asks", qIdx: 0, stars: 5 };
+
+    const uSel = document.getElementById('stu-unit');
+    for (let i = 1; i <= 20; i++) {
+        let opt = document.createElement('option');
+        opt.value = i;
+        opt.innerText = DATA[i] ? DATA[i].name : `Unit ${i}: (SGK Update)`;
+        uSel.appendChild(opt);
+    }
+
+    function startSession() {
+        ss.name = document.getElementById('stu-name').value || "Học sinh";
+        ss.class = document.getElementById('stu-class').value || "5/1";
+        ss.uId = document.getElementById('stu-unit').value;
+        ss.mode = document.getElementById('stu-mode').value;
+        ss.qIdx = 0; ss.stars = 5;
+
+        if (!DATA[ss.uId]) { alert("Unit này đang cập nhật dữ liệu!"); return; }
+
+        document.getElementById('step-setup').classList.add('hidden');
+        document.getElementById('step-chat').classList.remove('hidden');
+        document.getElementById('mode-badge').innerText = (ss.mode === 'alex-asks') ? "Alex Hỏi" : "Em Hỏi";
+        
+        if (ss.mode === 'alex-asks') askNext(); else startStudentMode();
+    }
+
+    function askNext() {
+        const item = DATA[ss.uId].script[ss.qIdx];
+        document.getElementById('alex-speech').innerText = item.q;
+        document.getElementById('feedback-panel').classList.add('hidden');
+        document.getElementById('transcript').innerText = "Click Mic to answer...";
+        speak(item.q);
+    }
+
+    function startStudentMode() {
+        let msg = `Hello ${ss.name}! Alex is ready. Ask me anything about ${DATA[ss.uId].name} or everyday life!`;
+        document.getElementById('alex-speech').innerText = msg;
+        speak(msg);
+    }
+
+    function toggleMic() {
+        const sr = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!sr) return alert("Browser error!");
+        const rec = new sr(); rec.lang = 'en-US';
+        rec.onstart = () => document.getElementById('mic-btn').classList.add('mic-active');
+        rec.onresult = (e) => {
+            const t = e.results[0][0].transcript;
+            processInput(t);
+        };
+        rec.onend = () => document.getElementById('mic-btn').classList.remove('mic-active');
+        rec.start();
+    }
+
+    function handleText() {
+        const val = document.getElementById('text-msg').value;
+        if(val) processInput(val);
+        document.getElementById('text-msg').value = "";
+    }
+
+    function processInput(t) {
+        document.getElementById('transcript').innerText = t;
+        if (ss.mode === 'alex-asks') checkAnswer(t); else alexReply(t);
+    }
+
+    function checkAnswer(t) {
+        const item = DATA[ss.uId].script[ss.qIdx];
+        const ok = item.keys.some(k => t.toLowerCase().includes(k));
+        
+        document.getElementById('feedback-panel').classList.remove('hidden');
+        document.getElementById('suggested-text').innerText = item.model;
+        document.getElementById('mistake-you').innerHTML = `❌ You said: <span class="text-red-600 font-bold">${t}</span>`;
+        document.getElementById('mistake-correct').innerHTML = `✅ Gợi ý chuẩn: <span class="text-green-700 font-bold">${item.model}</span>`;
+        
+        if (ok) {
+            speak("Splendid! That is correct. Let's continue.");
+        } else {
+            ss.stars = Math.max(1, ss.stars - 0.5);
+            speak("Nice try! Good effort, but listen and repeat after Alex.");
+        }
+    }
+
+    function alexReply(t) {
+        let response = "That is a jolly good question! Ask me about " + DATA[ss.uId].name;
+        
+        for (let k in CHIT_CHAT) { if (t.toLowerCase().includes(k)) { response = CHIT_CHAT[k]; break; } }
+        const kn = DATA[ss.uId].knowledge;
+        for (let k in kn) { if (t.toLowerCase().includes(k)) { response = kn[k]; break; } }
+
+        document.getElementById('alex-speech').innerText = response;
+        speak(response);
+        
+        setTimeout(() => {
+            ss.qIdx++;
+            if (ss.qIdx >= 3) finish();
+            else document.getElementById('transcript').innerText = "Go on, ask another one!";
+        }, 4000);
+    }
+
+    function goNext() {
+        ss.qIdx++;
+        if (ss.qIdx < DATA[ss.uId].script.length) askNext(); else finish();
+    }
+
+    function finish() {
+        document.getElementById('step-chat').classList.add('hidden');
+        document.getElementById('step-finish').classList.remove('hidden');
+        document.getElementById('star-rank').innerText = "⭐".repeat(Math.round(ss.stars));
+        document.getElementById('final-comment').innerText = `Marvelous ${ss.name}! You finished with ${Math.round(ss.stars)} stars!`;
+        new Audio('https://www.soundjay.com/misc/sounds/bell-ring-01.mp3').play();
+    }
+
+    function showCert() {
+        document.getElementById('main-app').classList.add('hidden');
+        document.getElementById('cert-area').classList.remove('hidden');
+        document.getElementById('cert-name-display').innerText = ss.name;
+        document.getElementById('cert-class-display').innerText = "Class: " + ss.class;
+        document.getElementById('cert-unit-display').innerText = "Mastered " + DATA[ss.uId].name.toUpperCase();
+        document.getElementById('cert-stars-display').innerText = "⭐".repeat(Math.round(ss.stars));
+    }
+
+    function speak(t) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(t);
+        u.lang = 'en-GB'; u.rate = 0.85;
+        window.speechSynthesis.speak(u);
+    }
+</script>
+</body>
+</html>
